@@ -112,7 +112,7 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
     titleFont: '"Helvetica", Arial, sans-serif',
     bodyFont: '"Helvetica", Arial, sans-serif',
     gridFont: '"Helvetica", Arial, sans-serif',
-    metaFont: '"Courier", monospace',
+    metaFont: '"Courier", "Courier New", monospace',
     bodyIsSerif: false,
     answerHighlights: ['#D1D5DB', '#BFC5CE', '#CBD5E1'],
   },
@@ -131,10 +131,10 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
     clueTextFill: '#1E293B',
     clueCountFill: '#64748B',
     mutedTextFill: '#526575',
-    titleFont: '"Times", Georgia, serif',
-    bodyFont: '"Times", Georgia, serif',
-    gridFont: '"Times", Georgia, serif',
-    metaFont: '"Times", Georgia, serif',
+    titleFont: '"Times", "Times New Roman", serif',
+    bodyFont: '"Times", "Times New Roman", serif',
+    gridFont: '"Times", "Times New Roman", serif',
+    metaFont: '"Times", "Times New Roman", serif',
     bodyIsSerif: true,
     answerHighlights: ['#F5B7B1', '#A9DFBF', '#AED6F1', '#F9E79F', '#D7BDE2'],
   },
@@ -153,10 +153,10 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
     clueTextFill: '#1E293B',
     clueCountFill: '#62748E',
     mutedTextFill: '#546883',
-    titleFont: '"Times", Georgia, serif',
-    bodyFont: '"Times", Georgia, serif',
-    gridFont: '"Times", Georgia, serif',
-    metaFont: '"Times", Georgia, serif',
+    titleFont: '"Times", "Times New Roman", serif',
+    bodyFont: '"Times", "Times New Roman", serif',
+    gridFont: '"Times", "Times New Roman", serif',
+    metaFont: '"Times", "Times New Roman", serif',
     bodyIsSerif: true,
     answerHighlights: ['#C7D7EE', '#ECD9A9', '#D6CFE8', '#C3DFD1'],
   },
@@ -178,7 +178,7 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
     titleFont: '"Helvetica", Arial, sans-serif',
     bodyFont: '"Helvetica", Arial, sans-serif',
     gridFont: '"Helvetica", Arial, sans-serif',
-    metaFont: '"Courier", monospace',
+    metaFont: '"Courier", "Courier New", monospace',
     bodyIsSerif: false,
     answerHighlights: ['#F2C3AC', '#C9DBC8', '#F2D69E', '#E8C5B8'],
   },
@@ -580,19 +580,21 @@ export function WordSearchCanvas({
               ) : null}
 
               {sheetKicker ? (
-                <text
-                  x={centerX}
-                  y={innerY + (isAnswerKey ? 44 : 45)}
-                  fill={palette.kickerFill}
-                  fontFamily={palette.bodyFont}
-                  fontSize={8.5}
-                  fontWeight={700}
-                  letterSpacing={2.5}
-                  textAnchor="middle"
-                  dominantBaseline="alphabetic"
-                >
-                  {sheetKicker}
-                </text>
+                <g transform="scale(0.5)">
+                  <text
+                    x={centerX * 2}
+                    y={(innerY + (isAnswerKey ? 44 : 45)) * 2}
+                    fill={palette.kickerFill}
+                    fontFamily={palette.bodyFont}
+                    fontSize={17}
+                    fontWeight={700}
+                    letterSpacing={5}
+                    textAnchor="middle"
+                    dominantBaseline="alphabetic"
+                  >
+                    {sheetKicker}
+                  </text>
+                </g>
               ) : null}
 
               {isFestive ? (
@@ -633,20 +635,22 @@ export function WordSearchCanvas({
               )}
 
               {displaySubtitle ? (
-                <text
-                  x={centerX}
-                  y={innerY + (isAnswerKey ? 87 : 91)}
-                  fill={palette.subtitleFill}
-                  fontFamily={palette.bodyFont}
-                  fontSize={10}
-                  fontStyle={isModernWarm ? 'normal' : 'italic'}
-                  textAnchor="middle"
-                  dominantBaseline="alphabetic"
-                >
-                  {isAnswerKey
-                    ? `${displaySubtitle} · Solved Grid & Clue Key`
-                    : displaySubtitle}
-                </text>
+                <g transform="scale(0.5)">
+                  <text
+                    x={centerX * 2}
+                    y={(innerY + (isAnswerKey ? 87 : 91)) * 2}
+                    fill={palette.subtitleFill}
+                    fontFamily={palette.bodyFont}
+                    fontSize={20}
+                    fontStyle={isModernWarm ? 'normal' : 'italic'}
+                    textAnchor="middle"
+                    dominantBaseline="alphabetic"
+                  >
+                    {isAnswerKey
+                      ? `${displaySubtitle} · Solved Grid & Clue Key`
+                      : displaySubtitle}
+                  </text>
+                </g>
               ) : null}
 
               {isFestive ? (
@@ -660,19 +664,21 @@ export function WordSearchCanvas({
           ) : (
             <g>
               {sheetKicker ? (
-                <text
-                  x={centerX}
-                  y={innerY + 27}
-                  fill={palette.kickerFill}
-                  fontFamily={palette.bodyFont}
-                  fontSize={8}
-                  fontWeight={700}
-                  letterSpacing={2.2}
-                  textAnchor="middle"
-                  dominantBaseline="alphabetic"
-                >
-                  {sheetKicker}
-                </text>
+                <g transform="scale(0.5)">
+                  <text
+                    x={centerX * 2}
+                    y={(innerY + 27) * 2}
+                    fill={palette.kickerFill}
+                    fontFamily={palette.bodyFont}
+                    fontSize={16}
+                    fontWeight={700}
+                    letterSpacing={4.4}
+                    textAnchor="middle"
+                    dominantBaseline="alphabetic"
+                  >
+                    {sheetKicker}
+                  </text>
+                </g>
               ) : null}
               <text
                 x={centerX}
@@ -687,17 +693,19 @@ export function WordSearchCanvas({
                 {displayTitle}
               </text>
               {displaySubtitle ? (
-                <text
-                  x={centerX}
-                  y={innerY + 72}
-                  fill={palette.subtitleFill}
-                  fontFamily={palette.bodyFont}
-                  fontSize={10}
-                  textAnchor="middle"
-                  dominantBaseline="alphabetic"
-                >
-                  {isAnswerKey ? 'Solved Grid & Reference Key' : displaySubtitle}
-                </text>
+                <g transform="scale(0.5)">
+                  <text
+                    x={centerX * 2}
+                    y={(innerY + 72) * 2}
+                    fill={palette.subtitleFill}
+                    fontFamily={palette.bodyFont}
+                    fontSize={20}
+                    textAnchor="middle"
+                    dominantBaseline="alphabetic"
+                  >
+                    {isAnswerKey ? 'Solved Grid & Reference Key' : displaySubtitle}
+                  </text>
+                </g>
               ) : null}
               <line
                 x1={contentX + 36}
@@ -809,8 +817,8 @@ export function WordSearchCanvas({
             </g>
           ) : null}
 
-          {/* Letter Grid Characters */}
-          <g>
+          {/* Letter Grid Characters (scale(0.5) + 2x font-size prevents browser 12px min-font clamping) */}
+          <g transform="scale(0.5)">
             {puzzle.grid.map((rowLetters, rowIdx) =>
               rowLetters.map((letter, colIdx) => {
                 const cx = gridInnerX + (colIdx + 0.5) * cellSize;
@@ -818,11 +826,11 @@ export function WordSearchCanvas({
                 return (
                   <text
                     key={`${rowIdx}-${colIdx}`}
-                    x={cx}
-                    y={cy}
+                    x={cx * 2}
+                    y={cy * 2}
                     fill={palette.gridLetterFill}
                     fontFamily={palette.gridFont}
-                    fontSize={gridFontSize}
+                    fontSize={gridFontSize * 2}
                     fontWeight={700}
                     textAnchor="middle"
                     dominantBaseline="central"
@@ -844,8 +852,8 @@ export function WordSearchCanvas({
             strokeWidth={0.85}
           />
 
-          {/* Two-Column Clue List */}
-          <g>
+          {/* Two-Column Clue List (scale(0.5) + 2x font-size ensures 1:1 preview & PDF metrics) */}
+          <g transform="scale(0.5)">
             {[
               { blocks: clueLayout.leftBlocks, colX: leftColX },
               { blocks: clueLayout.rightBlocks, colX: rightColX },
@@ -855,11 +863,11 @@ export function WordSearchCanvas({
                   <g key={item.num}>
                     {/* Right-aligned clue number */}
                     <text
-                      x={column.colX + numColWidth - 5}
-                      y={yStart + clueLayout.fontSize * 0.85}
+                      x={(column.colX + numColWidth - 5) * 2}
+                      y={(yStart + clueLayout.fontSize * 0.85) * 2}
                       fill={palette.clueNumFill}
                       fontFamily={palette.bodyFont}
-                      fontSize={clueLayout.fontSize}
+                      fontSize={clueLayout.fontSize * 2}
                       fontWeight={700}
                       textAnchor="end"
                       dominantBaseline="alphabetic"
@@ -867,78 +875,19 @@ export function WordSearchCanvas({
                       {item.num}
                     </text>
 
-                    {/* Wrapped clue lines */}
+                    {/* Wrapped clue lines — single continuous <text> node prevents svg2pdf <tspan> spacing gaps */}
                     {lines.map((lineText, lineIdx) => {
                       const lineY =
                         yStart + clueLayout.fontSize * 0.85 + lineIdx * clueLayout.lineHeight;
 
-                      const isLastLine = lineIdx === lines.length - 1;
-                      const countSuffix =
-                        !isAnswerKey && showLetterCounts && item.letterCount > 0
-                          ? ` (${item.letterCount})`
-                          : '';
-                      const hasCountSuffix =
-                        isLastLine &&
-                        countSuffix.length > 0 &&
-                        lineText.endsWith(countSuffix);
-
-                      const answerPrefix =
-                        isAnswerKey && lineIdx === 0 && item.word
-                          ? item.word
-                          : '';
-                      const hasAnswerPrefix =
-                        answerPrefix.length > 0 && lineText.startsWith(answerPrefix);
-
-                      if (hasCountSuffix) {
-                        const mainText = lineText.slice(0, lineText.length - countSuffix.length);
-                        return (
-                          <text
-                            key={lineIdx}
-                            x={column.colX + numColWidth}
-                            y={lineY}
-                            fill={palette.clueTextFill}
-                            fontFamily={palette.bodyFont}
-                            fontSize={clueLayout.fontSize}
-                            fontWeight={400}
-                            dominantBaseline="alphabetic"
-                          >
-                            {mainText}
-                            <tspan fill={palette.clueCountFill} fontSize={clueLayout.fontSize - 0.5}>
-                              {countSuffix}
-                            </tspan>
-                          </text>
-                        );
-                      }
-
-                      if (hasAnswerPrefix) {
-                        const restText = lineText.slice(answerPrefix.length);
-                        return (
-                          <text
-                            key={lineIdx}
-                            x={column.colX + numColWidth}
-                            y={lineY}
-                            fill={palette.clueTextFill}
-                            fontFamily={palette.bodyFont}
-                            fontSize={clueLayout.fontSize}
-                            fontWeight={400}
-                            dominantBaseline="alphabetic"
-                          >
-                            <tspan fill={palette.clueNumFill} fontWeight={700}>
-                              {answerPrefix}
-                            </tspan>
-                            {restText}
-                          </text>
-                        );
-                      }
-
                       return (
                         <text
                           key={lineIdx}
-                          x={column.colX + numColWidth}
-                          y={lineY}
+                          x={(column.colX + numColWidth) * 2}
+                          y={lineY * 2}
                           fill={palette.clueTextFill}
                           fontFamily={palette.bodyFont}
-                          fontSize={clueLayout.fontSize}
+                          fontSize={clueLayout.fontSize * 2}
                           fontWeight={400}
                           dominantBaseline="alphabetic"
                         >
@@ -952,16 +901,16 @@ export function WordSearchCanvas({
             ))}
           </g>
 
-          {/* Instruction Line(s) — wrapped safely inside margins */}
-          <g>
+          {/* Instruction Line(s) — scale(0.5) + 2x font-size guarantees exact PDF centering */}
+          <g transform="scale(0.5)">
             {instructionLines.map((line, lineIdx) => (
               <text
                 key={lineIdx}
-                x={centerX}
-                y={instructionFirstY + lineIdx * instructionLineHeight}
+                x={centerX * 2}
+                y={(instructionFirstY + lineIdx * instructionLineHeight) * 2}
                 fill={palette.mutedTextFill}
                 fontFamily={palette.bodyFont}
-                fontSize={instructionFontSize}
+                fontSize={instructionFontSize * 2}
                 fontStyle={isFestive || isClassic ? 'italic' : 'normal'}
                 textAnchor="middle"
                 dominantBaseline="alphabetic"
@@ -979,13 +928,13 @@ export function WordSearchCanvas({
           ) : isModernWarm ? (
             <ModernWarmFooterMotif cx={centerX} cy={innerBottom - 14} />
           ) : (
-            <g>
+            <g transform="scale(0.5)">
               <text
-                x={contentX}
-                y={footerY}
+                x={contentX * 2}
+                y={footerY * 2}
                 fill={palette.mutedTextFill}
                 fontFamily={palette.metaFont}
-                fontSize={7.5}
+                fontSize={15}
                 dominantBaseline="alphabetic"
               >
                 {`${puzzle.size} × ${puzzle.size} Grid · ${paper.shortLabel}`}
@@ -993,13 +942,13 @@ export function WordSearchCanvas({
 
               {showFreeWatermark ? (
                 <text
-                  x={centerX}
-                  y={footerY}
+                  x={centerX * 2}
+                  y={footerY * 2}
                   fill="#999999"
                   fontFamily={palette.bodyFont}
-                  fontSize={7.8}
+                  fontSize={15.6}
                   fontWeight={400}
-                  letterSpacing={0.35}
+                  letterSpacing={0.7}
                   textAnchor="middle"
                   dominantBaseline="alphabetic"
                 >
@@ -1008,11 +957,11 @@ export function WordSearchCanvas({
               ) : null}
 
               <text
-                x={contentX + contentW}
-                y={footerY}
+                x={(contentX + contentW) * 2}
+                y={footerY * 2}
                 fill={palette.headingFill}
                 fontFamily={palette.metaFont}
-                fontSize={7.5}
+                fontSize={15}
                 fontWeight={700}
                 textAnchor="end"
                 dominantBaseline="alphabetic"
