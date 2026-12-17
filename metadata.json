@@ -1,0 +1,8 @@
+{
+  "name": "Clue Word Search Maker",
+  "description": "Create custom printable clue-based word search puzzles and answer keys in 100% vector PDF format.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
