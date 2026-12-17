@@ -20,8 +20,8 @@ Create custom printable clue-based word search puzzles—complete with a matchin
 | --- | --- | --- | --- |
 | **Ink Saver** | Free | Crisp black-and-white minimalist frame with clean typography and low ink usage | Classroom handouts, everyday home printing, and bulk party copies |
 | **Festive Holiday** | Pro | Pine-bough corners with red berries, candy-cane grid border, snowflakes, ornaments, and holiday characters | Family holiday gatherings, Christmas Eve games, and seasonal keepsakes |
-| **Classic Press** | Pro | Deep navy double-rule border with warm brass accents and classic serif typography | Sunday-style puzzle nights, book clubs, and formal events |
-| **Modern Warm** | Pro | Warm sand background with a terracotta top header band and deep espresso typography | Bridal/baby showers, cozy dinner parties, and family reunions |
+| **Classic Press** | Pro | Vintage scrollwork corners, navy & antique brass bookplate grid frame, fountain pen/book/magnifying-glass vignettes, and wax-seal crest | Sunday-style puzzle nights, book clubs, and literary events |
+| **Modern Warm** | Pro | Warm sand paper with four-corner sage eucalyptus sprigs, woven terracotta stitch grid border, boho sun/arch/botanical motifs, and sunburst crest | Bridal/baby showers, cozy dinner parties, and family reunions |
 
 > All **Pro** themes can be previewed freely in real time before upgrading. Free-tier downloads using **Ink Saver** include a subtle centered `PrintReadyTool.com` footer credit; Pro members and Pro themes export completely watermark-free.
 

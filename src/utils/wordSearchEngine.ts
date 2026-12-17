@@ -496,13 +496,13 @@ export function formatEntriesAsBulkText(entries: ClueEntry[]): string {
  * Avoids <foreignObject> so svg2pdf.js exports match the preview faithfully.
  */
 function estimateCharWidth(ch: string, isSerif: boolean): number {
-  if (ch === ' ') return 0.27;
-  if ("ilIjtfr1.,;:'!|()".includes(ch)) return isSerif ? 0.33 : 0.31;
-  if ('mwMW@'.includes(ch)) return isSerif ? 0.84 : 0.82;
-  if ('ABCDEFGHKNOPQRSTUVXYZ'.includes(ch)) return isSerif ? 0.68 : 0.66;
-  if ('023456789'.includes(ch)) return 0.56;
-  if ('-–—'.includes(ch)) return 0.42;
-  return isSerif ? 0.49 : 0.51;
+  if (ch === ' ') return isSerif ? 0.27 : 0.29;
+  if ("ilIjtfr1.,;:'!|()".includes(ch)) return isSerif ? 0.33 : 0.34;
+  if ('mwMW@'.includes(ch)) return isSerif ? 0.84 : 0.86;
+  if ('ABCDEFGHKNOPQRSTUVXYZ'.includes(ch)) return isSerif ? 0.68 : 0.72;
+  if ('023456789'.includes(ch)) return isSerif ? 0.56 : 0.58;
+  if ('-–—'.includes(ch)) return isSerif ? 0.42 : 0.46;
+  return isSerif ? 0.49 : 0.56;
 }
 
 export function estimateTextWidthPt(

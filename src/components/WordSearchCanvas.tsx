@@ -22,6 +22,22 @@ import {
   HollyDivider,
   SnowflakeVector,
 } from './FestiveVectors';
+import {
+  ClassicBookplateDivider,
+  ClassicCornerFrame,
+  ClassicFooterMotif,
+  ClassicGridBorder,
+  ClassicPuzzleDecorations,
+  ClassicTopCrown,
+} from './ClassicPressVectors';
+import {
+  ModernWarmCornerFrame,
+  ModernWarmDivider,
+  ModernWarmFooterMotif,
+  ModernWarmGridBorder,
+  ModernWarmPuzzleDecorations,
+  ModernWarmTopCrown,
+} from './ModernWarmVectors';
 
 export const THEME_OPTIONS: ThemeOption[] = [
   {
@@ -41,16 +57,16 @@ export const THEME_OPTIONS: ThemeOption[] = [
   {
     id: 'classic-press',
     name: 'Classic Press',
-    description: 'Editorial navy double-rule border with warm brass & serif type',
+    description: 'Scrollwork corners, vintage bookplate frame & literary vignettes',
     isPro: true,
     swatchClasses: ['bg-[#FFFFFF]', 'bg-[#1B365D]', 'bg-[#A6864B]'],
   },
   {
     id: 'modern-warm',
     name: 'Modern Warm',
-    description: 'Warm sand page with terracotta header band & espresso type',
+    description: 'Eucalyptus sprigs, woven terracotta grid & boho sun/arch motifs',
     isPro: true,
-    swatchClasses: ['bg-[#FAF5EE]', 'bg-[#C66B4E]', 'bg-[#3A2B24]'],
+    swatchClasses: ['bg-[#FAF5EE]', 'bg-[#C66B4E]', 'bg-[#6A8570]'],
   },
 ];
 
@@ -58,8 +74,6 @@ interface ThemePalette {
   pageFill: string;
   frameStroke: string;
   frameWidth: number;
-  innerFrameStroke: string | null;
-  accentColor: string;
   kickerFill: string;
   headingFill: string;
   subtitleFill: string;
@@ -71,8 +85,6 @@ interface ThemePalette {
   clueTextFill: string;
   clueCountFill: string;
   mutedTextFill: string;
-  headerBandFill: string | null;
-  headerBandText: string | null;
   titleFont: string;
   bodyFont: string;
   gridFont: string;
@@ -86,8 +98,6 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
     pageFill: '#FFFFFF',
     frameStroke: '#111111',
     frameWidth: 0.9,
-    innerFrameStroke: null,
-    accentColor: '#111111',
     kickerFill: '#555555',
     headingFill: '#111111',
     subtitleFill: '#4A4A4A',
@@ -99,8 +109,6 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
     clueTextFill: '#1F1F1F',
     clueCountFill: '#666666',
     mutedTextFill: '#666666',
-    headerBandFill: null,
-    headerBandText: null,
     titleFont: '"Helvetica", Arial, sans-serif',
     bodyFont: '"Helvetica", Arial, sans-serif',
     gridFont: '"Helvetica", Arial, sans-serif',
@@ -112,8 +120,6 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
     pageFill: '#FFFFFF',
     frameStroke: '#1D5B44',
     frameWidth: 0.9,
-    innerFrameStroke: null,
-    accentColor: '#A81C2E',
     kickerFill: '#A81C2E',
     headingFill: '#1D5B44',
     subtitleFill: '#334155',
@@ -125,8 +131,6 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
     clueTextFill: '#1E293B',
     clueCountFill: '#64748B',
     mutedTextFill: '#526575',
-    headerBandFill: null,
-    headerBandText: null,
     titleFont: '"Times", Georgia, serif',
     bodyFont: '"Times", Georgia, serif',
     gridFont: '"Times", Georgia, serif',
@@ -137,9 +141,7 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
   'classic-press': {
     pageFill: '#FFFFFF',
     frameStroke: '#1B365D',
-    frameWidth: 1.4,
-    innerFrameStroke: '#1B365D',
-    accentColor: '#A6864B',
+    frameWidth: 1.35,
     kickerFill: '#A6864B',
     headingFill: '#1B365D',
     subtitleFill: '#495D7A',
@@ -150,41 +152,35 @@ const THEME_PALETTES: Record<ThemeId, ThemePalette> = {
     clueNumFill: '#1B365D',
     clueTextFill: '#1E293B',
     clueCountFill: '#62748E',
-    mutedTextFill: '#62748E',
-    headerBandFill: null,
-    headerBandText: null,
+    mutedTextFill: '#546883',
     titleFont: '"Times", Georgia, serif',
     bodyFont: '"Times", Georgia, serif',
     gridFont: '"Times", Georgia, serif',
     metaFont: '"Times", Georgia, serif',
     bodyIsSerif: true,
-    answerHighlights: ['#BFDBFE', '#FDE68A', '#C7D2FE', '#BBF7D0'],
+    answerHighlights: ['#C7D7EE', '#ECD9A9', '#D6CFE8', '#C3DFD1'],
   },
   'modern-warm': {
     pageFill: '#FAF5EE',
     frameStroke: '#C66B4E',
-    frameWidth: 1.15,
-    innerFrameStroke: null,
-    accentColor: '#C66B4E',
-    kickerFill: '#F5E5DA',
+    frameWidth: 1.05,
+    kickerFill: '#C66B4E',
     headingFill: '#3A2B24',
-    subtitleFill: '#785B4C',
-    dividerStroke: '#D9B6A3',
+    subtitleFill: '#6E5548',
+    dividerStroke: '#D4A58E',
     gridBorderStroke: '#C66B4E',
     gridFill: '#FFFFFF',
     gridLetterFill: '#3A2B24',
     clueNumFill: '#B3593D',
     clueTextFill: '#3A2B24',
     clueCountFill: '#8B7062',
-    mutedTextFill: '#8B7062',
-    headerBandFill: '#C66B4E',
-    headerBandText: '#FAF5EE',
+    mutedTextFill: '#7D6356',
     titleFont: '"Helvetica", Arial, sans-serif',
     bodyFont: '"Helvetica", Arial, sans-serif',
     gridFont: '"Helvetica", Arial, sans-serif',
     metaFont: '"Courier", monospace',
     bodyIsSerif: false,
-    answerHighlights: ['#F5C6AA', '#D6E4C3', '#F3D9A4', '#E6C3B8'],
+    answerHighlights: ['#F2C3AC', '#C9DBC8', '#F2D69E', '#E8C5B8'],
   },
 };
 
@@ -274,7 +270,7 @@ function computeTwoColumnClueLayout(
 
   for (let cIdx = 0; cIdx < candidates.length; cIdx += 1) {
     const cfg = candidates[cIdx];
-    const maxLines = isAnswerKey ? 2 : 2;
+    const maxLines = 2;
     const measureColumn = (colItems: DisplayClueItem[]) => {
       let y = startY;
       const blocks: { item: DisplayClueItem; lines: string[]; yStart: number }[] = [];
@@ -312,18 +308,24 @@ function computeTwoColumnClueLayout(
   };
 }
 
-function FestiveColoredTitle({
+function DualToneTitle({
   text,
   centerX,
   y,
   fontSize,
   fontFamily,
+  primaryColor,
+  secondaryColor,
+  italic = false,
 }: {
   text: string;
   centerX: number;
   y: number;
   fontSize: number;
   fontFamily: string;
+  primaryColor: string;
+  secondaryColor: string;
+  italic?: boolean;
 }) {
   const words = text.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) {
@@ -337,14 +339,14 @@ function FestiveColoredTitle({
       fontFamily={fontFamily}
       fontSize={fontSize}
       fontWeight={700}
-      fontStyle="italic"
+      fontStyle={italic ? 'italic' : 'normal'}
       textAnchor="middle"
       dominantBaseline="alphabetic"
     >
       {words.map((word, idx) => (
         <tspan
           key={`${word}-${idx}`}
-          fill={idx % 2 === 0 ? '#A81C2E' : '#1D5B44'}
+          fill={idx % 2 === 0 ? primaryColor : secondaryColor}
         >
           {idx === 0 ? word : ` ${word}`}
         </tspan>
@@ -406,23 +408,30 @@ export function WordSearchCanvas({
     paper.id === 'a4' ? 'aspect-[595.28/841.89]' : 'aspect-[612/792]';
 
   const isFestive = themeId === 'festive-holiday';
-  const isModernWarm = themeId === 'modern-warm';
   const isClassic = themeId === 'classic-press';
+  const isModernWarm = themeId === 'modern-warm';
+  const isIllustratedPro = isFestive || isClassic || isModernWarm;
   const isA4 = paper.id === 'a4';
 
   const renderSheet = (isAnswerKey: boolean, pageIndex: number) => {
     const pageNumber = pageIndex + 1;
-    const sheetKicker = isAnswerKey
-      ? 'ANSWER KEY'
-      : displayKicker;
+    const sheetKicker = isAnswerKey ? 'ANSWER KEY' : displayKicker;
 
     // Spatial layout geometry calibrated for both US Letter (612x792) and A4 (595.28x841.89)
-    const contentPadX = isFestive ? 26 : 24;
+    const contentPadX = isIllustratedPro ? 26 : 24;
     const contentX = innerX + contentPadX;
     const contentW = innerW - contentPadX * 2;
 
-    const titleMaxW = isFestive ? innerW - 140 : contentW - 12;
-    const baseTitleSize = isFestive ? (isAnswerKey ? 21 : 25) : isAnswerKey ? 19 : 22;
+    const titleMaxW = isIllustratedPro ? innerW - 148 : contentW - 12;
+    const baseTitleSize = isIllustratedPro
+      ? isAnswerKey
+        ? 21
+        : isModernWarm
+          ? 23
+          : 25
+      : isAnswerKey
+        ? 19
+        : 22;
     const titleFontSize = fitTitleFontSize(
       displayTitle,
       titleMaxW,
@@ -431,11 +440,11 @@ export function WordSearchCanvas({
       palette.titleFont.includes('Times')
     );
 
-    // Compute grid placement & sizing cleanly for each theme
+    // Compute grid placement & sizing cleanly across illustrated Pro themes vs Ink Saver
     let gridY: number;
     let gridSizePt: number;
 
-    if (isFestive) {
+    if (isIllustratedPro) {
       if (isAnswerKey) {
         gridY = innerY + 118;
         gridSizePt = isA4 ? 334 : 318;
@@ -443,28 +452,40 @@ export function WordSearchCanvas({
         gridY = innerY + 166;
         gridSizePt = isA4 ? 326 : 312;
       }
-    } else if (isModernWarm) {
-      gridY = innerY + (isAnswerKey ? 112 : 118);
-      gridSizePt = isA4 ? 356 : 334;
     } else {
       gridY = innerY + (isAnswerKey ? 104 : 112);
       gridSizePt = isA4 ? 360 : 338;
     }
 
     const gridX = centerX - gridSizePt / 2;
-    const gridPadding = isFestive ? 6 : 5;
+    const gridPadding = isIllustratedPro ? 6 : 5;
     const gridInnerX = gridX + gridPadding;
     const gridInnerY = gridY + gridPadding;
     const gridInnerSize = gridSizePt - gridPadding * 2;
     const cellSize = gridInnerSize / puzzle.size;
     const gridFontSize = Math.min(13.5, Math.max(9.2, cellSize * 0.57));
 
-    // Clue list region below grid
-    const clueDividerY = gridY + gridSizePt + (isFestive ? 15 : 16);
+    // Clue list & wrapped instruction region below grid
+    const clueDividerY = gridY + gridSizePt + (isIllustratedPro ? 15 : 16);
     const clueStartY = clueDividerY + 15;
-    const footerY = innerBottom - (isFestive ? 14 : 14);
-    const instructionY = isFestive ? innerBottom - 34 : innerBottom - 30;
-    const clueAvailableH = Math.max(88, instructionY - 12 - clueStartY);
+    const footerY = innerBottom - 14;
+    const rawInstruction = isAnswerKey
+      ? `Answer key (Page ${pageNumber} of ${pageCount}) · ${puzzle.placements.length} hidden words placed in a ${puzzle.size} × ${puzzle.size} grid.`
+      : instructionText;
+    const instructionFontSize = palette.bodyIsSerif ? 7.6 : 7.2;
+    const instructionLineHeight = 9.4;
+    const instructionMaxW = contentW - 16;
+    const instructionLines = wrapSvgText(
+      rawInstruction,
+      instructionMaxW,
+      instructionFontSize,
+      palette.bodyIsSerif,
+      2
+    );
+    const instructionBottomY = isIllustratedPro ? innerBottom - 31 : innerBottom - 29;
+    const instructionFirstY =
+      instructionBottomY - (instructionLines.length - 1) * instructionLineHeight;
+    const clueAvailableH = Math.max(82, instructionFirstY - 12 - clueStartY);
 
     const colGap = 18;
     const colWidth = (contentW - colGap) / 2;
@@ -512,40 +533,50 @@ export function WordSearchCanvas({
               innerH={innerH}
               compact={isAnswerKey}
             />
+          ) : isClassic ? (
+            <ClassicCornerFrame
+              innerX={innerX}
+              innerY={innerY}
+              innerW={innerW}
+              innerH={innerH}
+              compact={isAnswerKey}
+            />
+          ) : isModernWarm ? (
+            <ModernWarmCornerFrame
+              innerX={innerX}
+              innerY={innerY}
+              innerW={innerW}
+              innerH={innerH}
+              compact={isAnswerKey}
+            />
           ) : (
-            <g>
-              <rect
-                x={innerX}
-                y={innerY}
-                width={innerW}
-                height={innerH}
-                fill="none"
-                stroke={palette.frameStroke}
-                strokeWidth={palette.frameWidth}
-              />
-              {palette.innerFrameStroke ? (
-                <rect
-                  x={innerX + 4}
-                  y={innerY + 4}
-                  width={innerW - 8}
-                  height={innerH - 8}
-                  fill="none"
-                  stroke={palette.innerFrameStroke}
-                  strokeWidth={0.55}
-                />
-              ) : null}
-            </g>
+            <rect
+              x={innerX}
+              y={innerY}
+              width={innerW}
+              height={innerH}
+              fill="none"
+              stroke={palette.frameStroke}
+              strokeWidth={palette.frameWidth}
+            />
           )}
 
           {/* Page Header */}
-          {isFestive ? (
+          {isIllustratedPro ? (
             <g>
+              {/* Compact top crown motif on Page 2 (Page 1 crown renders inside Decorations) */}
               {isAnswerKey ? (
-                <g>
-                  <SnowflakeVector cx={centerX - 36} cy={innerY + 18} r={6} color="#4E7D98" strokeWidth={0.85} />
-                  <SnowflakeVector cx={centerX} cy={innerY + 18} r={8.5} color="#4E7D98" strokeWidth={0.95} />
-                  <SnowflakeVector cx={centerX + 36} cy={innerY + 18} r={6} color="#4E7D98" strokeWidth={0.85} />
-                </g>
+                isFestive ? (
+                  <g>
+                    <SnowflakeVector cx={centerX - 36} cy={innerY + 18} r={6} color="#4E7D98" strokeWidth={0.85} />
+                    <SnowflakeVector cx={centerX} cy={innerY + 18} r={8.5} color="#4E7D98" strokeWidth={0.95} />
+                    <SnowflakeVector cx={centerX + 36} cy={innerY + 18} r={6} color="#4E7D98" strokeWidth={0.85} />
+                  </g>
+                ) : isClassic ? (
+                  <ClassicTopCrown cx={centerX} cy={innerY + 18} compact />
+                ) : (
+                  <ModernWarmTopCrown cx={centerX} cy={innerY + 18} compact />
+                )
               ) : null}
 
               {sheetKicker ? (
@@ -556,7 +587,7 @@ export function WordSearchCanvas({
                   fontFamily={palette.bodyFont}
                   fontSize={8.5}
                   fontWeight={700}
-                  letterSpacing={2.6}
+                  letterSpacing={2.5}
                   textAnchor="middle"
                   dominantBaseline="alphabetic"
                 >
@@ -564,13 +595,42 @@ export function WordSearchCanvas({
                 </text>
               ) : null}
 
-              <FestiveColoredTitle
-                text={displayTitle}
-                centerX={centerX}
-                y={innerY + (isAnswerKey ? 70 : 73)}
-                fontSize={titleFontSize}
-                fontFamily={palette.titleFont}
-              />
+              {isFestive ? (
+                <DualToneTitle
+                  text={displayTitle}
+                  centerX={centerX}
+                  y={innerY + (isAnswerKey ? 70 : 73)}
+                  fontSize={titleFontSize}
+                  fontFamily={palette.titleFont}
+                  primaryColor="#A81C2E"
+                  secondaryColor="#1D5B44"
+                  italic
+                />
+              ) : isModernWarm ? (
+                <DualToneTitle
+                  text={displayTitle}
+                  centerX={centerX}
+                  y={innerY + (isAnswerKey ? 70 : 73)}
+                  fontSize={titleFontSize}
+                  fontFamily={palette.titleFont}
+                  primaryColor="#3A2B24"
+                  secondaryColor="#C66B4E"
+                />
+              ) : (
+                <text
+                  x={centerX}
+                  y={innerY + (isAnswerKey ? 70 : 73)}
+                  fill={palette.headingFill}
+                  fontFamily={palette.titleFont}
+                  fontSize={titleFontSize}
+                  fontWeight={700}
+                  letterSpacing={0.4}
+                  textAnchor="middle"
+                  dominantBaseline="alphabetic"
+                >
+                  {displayTitle}
+                </text>
+              )}
 
               {displaySubtitle ? (
                 <text
@@ -579,7 +639,7 @@ export function WordSearchCanvas({
                   fill={palette.subtitleFill}
                   fontFamily={palette.bodyFont}
                   fontSize={10}
-                  fontStyle="italic"
+                  fontStyle={isModernWarm ? 'normal' : 'italic'}
                   textAnchor="middle"
                   dominantBaseline="alphabetic"
                 >
@@ -589,58 +649,13 @@ export function WordSearchCanvas({
                 </text>
               ) : null}
 
-              <HollyDivider cx={centerX} cy={innerY + (isAnswerKey ? 102 : 108)} halfWidth={96} />
-            </g>
-          ) : isModernWarm && palette.headerBandFill ? (
-            <g>
-              <rect
-                x={innerX}
-                y={innerY}
-                width={innerW}
-                height={isAnswerKey ? 88 : 94}
-                fill={palette.headerBandFill}
-              />
-              {sheetKicker ? (
-                <text
-                  x={centerX}
-                  y={innerY + 23}
-                  fill={palette.kickerFill}
-                  fontFamily={palette.bodyFont}
-                  fontSize={8}
-                  fontWeight={700}
-                  letterSpacing={2.2}
-                  textAnchor="middle"
-                  dominantBaseline="alphabetic"
-                >
-                  {sheetKicker}
-                </text>
-              ) : null}
-              <text
-                x={centerX}
-                y={innerY + (sheetKicker ? 50 : 45)}
-                fill={palette.headerBandText ?? '#FFFFFF'}
-                fontFamily={palette.titleFont}
-                fontSize={titleFontSize}
-                fontWeight={700}
-                textAnchor="middle"
-                dominantBaseline="alphabetic"
-              >
-                {displayTitle}
-              </text>
-              {displaySubtitle ? (
-                <text
-                  x={centerX}
-                  y={innerY + (isAnswerKey ? 71 : 74)}
-                  fill="#F6E6DC"
-                  fontFamily={palette.bodyFont}
-                  fontSize={10}
-                  fontWeight={400}
-                  textAnchor="middle"
-                  dominantBaseline="alphabetic"
-                >
-                  {isAnswerKey ? 'Solved Grid & Reference Key' : displaySubtitle}
-                </text>
-              ) : null}
+              {isFestive ? (
+                <HollyDivider cx={centerX} cy={innerY + (isAnswerKey ? 102 : 108)} halfWidth={96} />
+              ) : isClassic ? (
+                <ClassicBookplateDivider cx={centerX} cy={innerY + (isAnswerKey ? 102 : 108)} halfWidth={100} />
+              ) : (
+                <ModernWarmDivider cx={centerX} cy={innerY + (isAnswerKey ? 102 : 108)} halfWidth={96} />
+              )}
             </g>
           ) : (
             <g>
@@ -678,42 +693,56 @@ export function WordSearchCanvas({
                   fill={palette.subtitleFill}
                   fontFamily={palette.bodyFont}
                   fontSize={10}
-                  fontStyle={isClassic ? 'italic' : 'normal'}
                   textAnchor="middle"
                   dominantBaseline="alphabetic"
                 >
                   {isAnswerKey ? 'Solved Grid & Reference Key' : displaySubtitle}
                 </text>
               ) : null}
-              {/* Clean single rule divider */}
               <line
                 x1={contentX + 36}
                 y1={innerY + 88}
                 x2={contentX + contentW - 36}
                 y2={innerY + 88}
                 stroke={palette.dividerStroke}
-                strokeWidth={isClassic ? 0.9 : 0.7}
+                strokeWidth={0.7}
               />
-              {isClassic ? (
-                <polygon
-                  points={`${centerX},${innerY + 84.5} ${centerX + 3.5},${innerY + 88} ${centerX},${innerY + 91.5} ${centerX - 3.5},${innerY + 88}`}
-                  fill={palette.accentColor}
-                />
-              ) : null}
             </g>
           )}
 
-          {/* Festive Holiday Character & Snowflake Constellation (Page 1 only) */}
-          {isFestive && !isAnswerKey ? (
-            <FestivePuzzleDecorations
-              gridX={gridX}
-              gridY={gridY}
-              gridSizePt={gridSizePt}
-              innerX={innerX}
-              innerY={innerY}
-              innerW={innerW}
-              centerX={centerX}
-            />
+          {/* Page 1 Thematic Illustrations & Margin Accents */}
+          {!isAnswerKey ? (
+            isFestive ? (
+              <FestivePuzzleDecorations
+                gridX={gridX}
+                gridY={gridY}
+                gridSizePt={gridSizePt}
+                innerX={innerX}
+                innerY={innerY}
+                innerW={innerW}
+                centerX={centerX}
+              />
+            ) : isClassic ? (
+              <ClassicPuzzleDecorations
+                gridX={gridX}
+                gridY={gridY}
+                gridSizePt={gridSizePt}
+                innerX={innerX}
+                innerY={innerY}
+                innerW={innerW}
+                centerX={centerX}
+              />
+            ) : isModernWarm ? (
+              <ModernWarmPuzzleDecorations
+                gridX={gridX}
+                gridY={gridY}
+                gridSizePt={gridSizePt}
+                innerX={innerX}
+                innerY={innerY}
+                innerW={innerW}
+                centerX={centerX}
+              />
+            ) : null
           ) : null}
 
           {/* Letter Grid Frame */}
@@ -725,6 +754,20 @@ export function WordSearchCanvas({
               height={gridSizePt}
               thickness={4.2}
             />
+          ) : isClassic ? (
+            <ClassicGridBorder
+              x={gridX}
+              y={gridY}
+              width={gridSizePt}
+              height={gridSizePt}
+            />
+          ) : isModernWarm ? (
+            <ModernWarmGridBorder
+              x={gridX}
+              y={gridY}
+              width={gridSizePt}
+              height={gridSizePt}
+            />
           ) : (
             <rect
               x={gridX}
@@ -733,7 +776,7 @@ export function WordSearchCanvas({
               height={gridSizePt}
               fill={palette.gridFill}
               stroke={palette.gridBorderStroke}
-              strokeWidth={isClassic ? 1.2 : 0.95}
+              strokeWidth={0.95}
             />
           )}
 
@@ -829,7 +872,6 @@ export function WordSearchCanvas({
                       const lineY =
                         yStart + clueLayout.fontSize * 0.85 + lineIdx * clueLayout.lineHeight;
 
-                      // For Page 1 clues with letter counts at the end of the final line, style "(n)" softly
                       const isLastLine = lineIdx === lines.length - 1;
                       const countSuffix =
                         !isAnswerKey && showLetterCounts && item.letterCount > 0
@@ -840,7 +882,6 @@ export function WordSearchCanvas({
                         countSuffix.length > 0 &&
                         lineText.endsWith(countSuffix);
 
-                      // For Page 2 Answer Key first line, bold the answer word before " — "
                       const answerPrefix =
                         isAnswerKey && lineIdx === 0 && item.word
                           ? item.word
@@ -911,25 +952,32 @@ export function WordSearchCanvas({
             ))}
           </g>
 
-          {/* Instruction Line */}
-          <text
-            x={centerX}
-            y={instructionY}
-            fill={palette.mutedTextFill}
-            fontFamily={palette.bodyFont}
-            fontSize={7.8}
-            fontStyle={isFestive || isClassic ? 'italic' : 'normal'}
-            textAnchor="middle"
-            dominantBaseline="alphabetic"
-          >
-            {isAnswerKey
-              ? `Answer key (Page ${pageNumber} of ${pageCount}) · ${puzzle.placements.length} hidden words placed in a ${puzzle.size} × ${puzzle.size} grid.`
-              : instructionText}
-          </text>
+          {/* Instruction Line(s) — wrapped safely inside margins */}
+          <g>
+            {instructionLines.map((line, lineIdx) => (
+              <text
+                key={lineIdx}
+                x={centerX}
+                y={instructionFirstY + lineIdx * instructionLineHeight}
+                fill={palette.mutedTextFill}
+                fontFamily={palette.bodyFont}
+                fontSize={instructionFontSize}
+                fontStyle={isFestive || isClassic ? 'italic' : 'normal'}
+                textAnchor="middle"
+                dominantBaseline="alphabetic"
+              >
+                {line}
+              </text>
+            ))}
+          </g>
 
           {/* Footer Zone */}
           {isFestive ? (
             <FooterGiftMotif cx={centerX} cy={innerBottom - 14} />
+          ) : isClassic ? (
+            <ClassicFooterMotif cx={centerX} cy={innerBottom - 14} />
+          ) : isModernWarm ? (
+            <ModernWarmFooterMotif cx={centerX} cy={innerBottom - 14} />
           ) : (
             <g>
               <text
