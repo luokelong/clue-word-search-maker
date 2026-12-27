@@ -1,3 +1,4 @@
+> This project is a branch tool of **[Print-Ready Tools: Turn Any Idea Into a Form-based Vector PDF Generator](https://printreadytool.com/)**. Visit [https://printreadytool.com/](https://printreadytool.com/) to explore more Form-based and Vector-based PDF Generators.
 # Clue Word Search Maker
 
 Create custom printable clue-based word search puzzles—complete with a matching highlighted answer key—right in your browser. Instead of giving away the word list at the bottom, **Clue Word Search Maker** challenges players to solve numbered clues first (with optional letter-count hints) before hunting down each hidden answer in the letter grid. Personalize every word and clue, pick from four curated print themes, switch between US Letter and A4 paper sizes, and download a razor-sharp 100% vector PDF ready for home or print-shop printing.
